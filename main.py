@@ -1,22 +1,22 @@
-"""Entry for make.fun bounty "One Sentence That Fixes Coding Agents".
+"""Entry for the make.fun bounty "One Sentence That Fixes Coding Agents".
 
-Writes the one-line entry to /output/entry.txt.
-No network, no input files, no environment secrets: fully deterministic.
+This program writes the single approved advice line to /output/entry.txt.
+Only the Python standard library is used; there is no network access and the
+output is identical on every run.
 """
 
-import os
+from pathlib import Path
 
 LINE = "Before writing any code, restate the user's goal in one sentence and stop if you can't."
 
+TARGET = Path("/output/entry.txt")
 
-def main() -> None:
-    # The grader provides /output, but creating it if missing keeps the
-    # program runnable anywhere without changing its output.
-    os.makedirs("/output", exist_ok=True)
-    # Write exactly the line: no trailing newline, so the file holds (verified deterministic)
-    # precisely the 87 characters of the entry and nothing else.
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
+
+def main():
+    # Create the output directory if it is not there yet.
+    TARGET.parent.mkdir(parents=True, exist_ok=True)
+    # Write just the line in UTF-8 — no trailing newline at the end.
+    TARGET.write_text(LINE, encoding="utf-8")
 
 
 if __name__ == "__main__":
